@@ -1,0 +1,103 @@
+{
+  "name": "backend-todo-api",
+  "version": "1.0.0",
+  "description": "API de Tarefas (To-Do List) com MySQL",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "cross-env NODE_ENV=test jest --config=jest.config.cjs --runInBand",
+    "test:watch": "cross-env NODE_ENV=test jest --config=jest.config.cjs --watch --runInBand",
+    "test:unit": "cross-env NODE_ENV=test jest --config=jest.config.cjs tests/unit --runInBand",
+    "test:integration": "cross-env NODE_ENV=test jest --config=jest.config.cjs tests/integration --runInBand",
+    "test:coverage": "cross-env NODE_ENV=test jest --config=jest.config.cjs --coverage --runInBand",
+    "test:simple": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "init-db": "node scripts/init-database.js",
+    "migrate": "node scripts/run-migration.js",
+    "lint": "eslint src/**/*.js tests/**/*.js",
+    "lint:fix": "eslint src/**/*.js tests/**/*.js --fix"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.8.1",
+    "helmet": "^7.0.0",
+    "joi": "^17.9.2",
+    "mysql2": "^3.6.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "babel-jest": "^29.6.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.45.0",
+    "jest": "^29.6.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "todo",
+    "api",
+    "express",
+    "mysql",
+    "backend",
+    "rest-api",
+    "nodejs"
+  ],
+  "author": "Seu Nome <seu.email@example.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/backend-todo-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seu-usuario/backend-todo-api/issues"
+  },
+  "homepage": "https://github.com/seu-usuario/backend-todo-api#readme",
+  "jest": {
+    "transform": {
+      "^.+\\.js$": "babel-jest"
+    },
+    "moduleFileExtensions": [
+      "js",
+      "json"
+    ],
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/app.js",
+      "!src/config/database.js",
+      "!src/config/envConfig.js",
+      "!src/utils/logger.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "verbose": true,
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!(mysql2)/)"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "testTimeout": 30000,
+    "testEnvironmentOptions": {
+      "NODE_ENV": "test"
+    },
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    }
+  }
+}
